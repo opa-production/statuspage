@@ -17,37 +17,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/status.css?v=1">
+    <link rel="stylesheet" href="/status.css?v=2">
     <script>window.STATUS_API_BASE = "https://api.ardena.xyz";</script>
 </head>
 <body>
     <header class="status-top">
         <div class="status-wrap status-top-inner">
             <a href="https://ardena.co.ke" class="status-top-brand" aria-label="ardena home">
-                <img src="/assets/ardena.png" alt="ardena" class="status-top-logo" width="140" height="48">
+                <img src="/assets/ardena.png" alt="ardena" class="status-top-logo" width="220" height="64">
             </a>
-            <a href="https://ardena.co.ke" class="status-top-link">ardena.co.ke</a>
+            <a href="https://ardena.co.ke/help" class="status-top-btn">Contact support</a>
         </div>
     </header>
 
     <main class="status-page">
-        <section class="status-hero">
-            <div class="status-wrap">
-                <p class="status-eyebrow">Ardena status</p>
-                <h1 class="status-title">System status</h1>
-                <div class="status-banner is-loading" id="statusBanner" role="status" aria-live="polite">
-                    <span class="status-banner-icon" aria-hidden="true"></span>
-                    <div class="status-banner-text">
-                        <strong id="statusBannerTitle">Checking systems&hellip;</strong>
-                        <span id="statusBannerMeta">Fetching the latest checks</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <h1 class="status-sr">ardena system status</h1>
 
-        <section class="status-section" id="activeIncidentsSection" hidden>
+        <section class="status-section status-section--active" id="activeIncidentsSection" hidden>
             <div class="status-wrap">
-                <h2 class="status-h2">Active incidents</h2>
+                <h2 class="status-sr">Active incidents</h2>
                 <div id="activeIncidents"></div>
             </div>
         </section>
@@ -55,6 +43,13 @@
         <section class="status-section">
             <div class="status-wrap">
                 <div class="status-panel">
+                    <div class="status-banner is-loading" id="statusBanner" role="status" aria-live="polite">
+                        <span class="status-banner-icon" aria-hidden="true"></span>
+                        <div class="status-banner-text">
+                            <strong id="statusBannerTitle">Checking systems&hellip;</strong>
+                            <span id="statusBannerMeta">Fetching the latest checks</span>
+                        </div>
+                    </div>
                     <div class="status-panel-head">
                         <div class="status-uptime-head">
                             <h2 class="status-h2">Uptime</h2>
