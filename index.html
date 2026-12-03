@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status - ardena</title>
+    <meta name="description" content="Live status of Ardena's apps, booking website and payments, with 90-day uptime history.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://status.ardena.co.ke/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://status.ardena.co.ke/">
+    <meta property="og:title" content="Status - ardena">
+    <meta property="og:description" content="Live status of Ardena's apps, booking website and payments, with 90-day uptime history.">
+    <meta property="og:image" content="https://status.ardena.co.ke/assets/logo.jpg">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/status.css?v=1">
+    <script>window.STATUS_API_BASE = "https://api.ardena.xyz";</script>
+</head>
+<body>
+    <header class="status-top">
+        <div class="status-wrap status-top-inner">
+            <a href="https://ardena.co.ke" class="status-top-brand" aria-label="ardena home">
+                <img src="/assets/ardena.png" alt="ardena" class="status-top-logo" width="140" height="48">
+            </a>
+            <a href="https://ardena.co.ke" class="status-top-link">ardena.co.ke</a>
+        </div>
+    </header>
+
+    <main class="status-page">
+        <section class="status-hero">
+            <div class="status-wrap">
+                <p class="status-eyebrow">Ardena status</p>
+                <h1 class="status-title">System status</h1>
+                <div class="status-banner is-loading" id="statusBanner" role="status" aria-live="polite">
+                    <span class="status-banner-icon" aria-hidden="true"></span>
+                    <div class="status-banner-text">
+                        <strong id="statusBannerTitle">Checking systems&hellip;</strong>
+                        <span id="statusBannerMeta">Fetching the latest checks</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="status-section" id="activeIncidentsSection" hidden>
+            <div class="status-wrap">
+                <h2 class="status-h2">Active incidents</h2>
+                <div id="activeIncidents"></div>
+            </div>
+        </section>
+
+        <section class="status-section">
+            <div class="status-wrap">
+                <div class="status-panel">
+                    <div class="status-panel-head">
+                        <div class="status-uptime-head">
+                            <h2 class="status-h2">Uptime</h2>
+                            <div class="status-range" role="tablist" aria-label="Uptime window">
+                                <button type="button" class="status-range-btn" data-days="30" role="tab" aria-selected="false">30 days</button>
+                                <button type="button" class="status-range-btn" data-days="60" role="tab" aria-selected="false">60 days</button>
+                                <button type="button" class="status-range-btn is-active" data-days="90" role="tab" aria-selected="true">90 days</button>
+                            </div>
+                        </div>
+                        <ul class="status-legend" aria-label="Legend">
+                            <li><span class="status-swatch is-operational"></span>Operational</li>
+                            <li><span class="status-swatch is-degraded"></span>Degraded</li>
+                            <li><span class="status-swatch is-partial_outage"></span>Partial outage</li>
+                            <li><span class="status-swatch is-major_outage"></span>Major outage</li>
+                            <li><span class="status-swatch is-no_data"></span>No data</li>
+                        </ul>
+                    </div>
+                    <div class="status-components" id="statusComponents" aria-busy="true">
+                        <div class="status-card status-card--skeleton"></div>
+                        <div class="status-card status-card--skeleton"></div>
+                        <div class="status-card status-card--skeleton"></div>
+                    </div>
+                </div>
+                <noscript><p class="status-note">Enable JavaScript to see live platform status.</p></noscript>
+            </div>
+        </section>
+
+        <section class="status-section">
+            <div class="status-wrap">
+                <div class="status-panel">
+                    <div class="status-panel-head">
+                        <h2 class="status-h2">Past incidents</h2>
+                    </div>
+                    <div class="status-panel-list" id="pastIncidents"><p class="status-note">Loading&hellip;</p></div>
+                </div>
+                <p class="status-note status-help">
+                    Having trouble that isn't listed here? <a href="https://ardena.co.ke/help">Contact support</a>.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/status.js?v=1"></script>
+</body>
+</html>
